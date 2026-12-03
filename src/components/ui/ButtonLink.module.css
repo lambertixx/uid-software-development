@@ -1,0 +1,110 @@
+.button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  height: 3.25rem;
+  padding: 0 1.6rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.975rem;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    color 0.5s var(--ease-out),
+    border-color 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out);
+}
+
+/* Círculo que "enche" o botão a partir de baixo no hover */
+.fill {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  z-index: -1;
+  width: 150%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, 0) scale(0.2);
+  transition: transform 0.7s var(--ease-out);
+}
+
+.button:hover .fill,
+.button:focus-visible .fill {
+  transform: translate(-50%, -55%) scale(1);
+}
+
+/* Texto que "rola" para cima, revelando uma cópia de si mesmo */
+.label {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.4;
+}
+
+.labelInner {
+  position: relative;
+  display: inline-block;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.labelInner::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+
+.button:hover .labelInner,
+.button:focus-visible .labelInner {
+  transform: translateY(-100%);
+}
+
+.icon {
+  display: inline-flex;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.button:hover .icon,
+.button:focus-visible .icon {
+  transform: translateX(3px);
+}
+
+/* Variantes ---------------------------------------------------------------- */
+
+.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.12) inset,
+    0 10px 40px -10px var(--accent-glow);
+}
+
+.primary .fill {
+  background: var(--text);
+}
+
+.primary:hover {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.2) inset,
+    0 16px 50px -10px var(--accent-glow);
+}
+
+.ghost {
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text);
+  backdrop-filter: blur(8px);
+}
+
+.ghost .fill {
+  background: var(--text);
+}
+
+.ghost:hover,
+.ghost:focus-visible {
+  color: var(--bg);
+  border-color: var(--text);
+}

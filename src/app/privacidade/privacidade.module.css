@@ -1,0 +1,88 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  padding-top: calc(var(--header-h) + clamp(3rem, 9vw, 7rem));
+  padding-bottom: var(--section-space);
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  top: -30%;
+  left: 50%;
+  z-index: -1;
+  width: min(1000px, 120vw);
+  aspect-ratio: 2 / 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(139, 124, 255, 0.16), transparent);
+  filter: blur(40px);
+}
+
+.article {
+  max-width: calc(52rem + var(--gutter) * 2);
+}
+
+.header {
+  display: grid;
+  gap: 1.5rem;
+  padding-bottom: clamp(2rem, 5vw, 3rem);
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.index {
+  color: var(--accent);
+}
+
+.line {
+  width: 2.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+.title {
+  font-size: clamp(2.6rem, 8vw, 5.5rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+/* Tipografia para o texto longo da política */
+.prose {
+  display: grid;
+  gap: 1.25rem;
+  font-size: clamp(1.02rem, 1.4vw, 1.125rem);
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+.prose h2 {
+  margin-top: 1.5rem;
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+  color: var(--text);
+}
+
+.prose a {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose ul {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}

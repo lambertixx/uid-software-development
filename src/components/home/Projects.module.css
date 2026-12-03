@@ -1,0 +1,460 @@
+/* ==========================================================================
+   Desktop: a seção fica "presa" na tela e a faixa de cards anda na horizontal
+   conforme a rolagem vertical. A altura da seção é calculada no JS.
+   ========================================================================== */
+
+.section {
+  position: relative;
+  height: 100vh;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  width: max-content;
+  padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+  padding-top: calc(var(--header-h) * 0.6);
+  will-change: transform;
+}
+
+/* Intro ------------------------------------------------------------------- */
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  width: clamp(300px, 30vw, 440px);
+  padding-right: 2rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.eyebrowIndex {
+  color: var(--accent);
+}
+
+.eyebrowLine {
+  width: 2.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+.title {
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.95;
+}
+
+.lead {
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  color: var(--text-muted);
+}
+
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.hint svg {
+  animation: nudge 1.6s var(--ease-in-out) infinite;
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+/* Card de projeto -------------------------------------------------------- */
+
+.cardWrap {
+  display: flex;
+  width: clamp(340px, 36vw, 540px);
+}
+
+.card {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0.85rem 0.85rem 1.75rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01)),
+    var(--bg-elevated);
+  transition:
+    border-color 0.6s var(--ease-out),
+    transform 0.6s var(--ease-out),
+    box-shadow 0.6s var(--ease-out);
+}
+
+.card:hover,
+.card:focus-visible {
+  border-color: rgba(139, 124, 255, 0.45);
+  transform: translateY(-6px);
+  box-shadow: 0 30px 80px -30px rgba(139, 124, 255, 0.35);
+}
+
+.browser {
+  overflow: hidden;
+  border-radius: calc(var(--radius-lg) - 0.6rem);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated-2);
+}
+
+.browserBar {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.dots {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.dots span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.url {
+  flex: 1;
+  overflow: hidden;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-dim);
+}
+
+.preview {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.previewImage {
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 1s var(--ease-out);
+}
+
+.card:hover .previewImage {
+  transform: scale(1.04);
+}
+
+/* Placeholder (enquanto não há print) */
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 0%, #17152b, var(--bg-elevated-2) 70%);
+}
+
+.placeholderGlow {
+  position: absolute;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 124, 255, 0.45), transparent 65%);
+  filter: blur(30px);
+  transition: transform 1.2s var(--ease-out);
+}
+
+.card:hover .placeholderGlow {
+  transform: scale(1.35);
+}
+
+.placeholderGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+}
+
+.placeholderName {
+  position: relative;
+  padding-inline: 1rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  text-align: center;
+  color: var(--text);
+  transition: transform 1s var(--ease-out);
+}
+
+.card:hover .placeholderName {
+  transform: scale(1.06);
+}
+
+.placeholderTag {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--border-strong);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* Texto do card */
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0.65rem 0;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.index {
+  color: var(--accent);
+}
+
+.category {
+  color: var(--text-muted);
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.6rem 0.65rem 0;
+}
+
+.name {
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+}
+
+.visit {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  transition:
+    transform 0.6s var(--ease-out),
+    background-color 0.6s var(--ease-out),
+    color 0.6s var(--ease-out),
+    border-color 0.6s var(--ease-out);
+}
+
+.card:hover .visit,
+.card:focus-visible .visit {
+  transform: rotate(45deg);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.description {
+  margin: 0.75rem 0.65rem 0;
+  color: var(--text-muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: auto 0.65rem 0;
+  padding-top: 1.25rem;
+}
+
+.tags li {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* Card final "seu projeto" ------------------------------------------------ */
+
+.nextCard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.25rem;
+  padding: 2.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px dashed rgba(139, 124, 255, 0.4);
+  background: radial-gradient(100% 80% at 100% 0%, rgba(139, 124, 255, 0.16), transparent 60%);
+  transition:
+    border-color 0.6s var(--ease-out),
+    background-color 0.6s var(--ease-out);
+}
+
+.nextCard:hover,
+.nextCard:focus-visible {
+  border-style: solid;
+  border-color: var(--accent);
+  background-color: rgba(139, 124, 255, 0.06);
+}
+
+.nextPlus {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: auto;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1;
+  transition: transform 0.8s var(--ease-out);
+}
+
+.nextCard:hover .nextPlus {
+  transform: rotate(90deg) scale(1.08);
+}
+
+.nextTitle {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.nextCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--accent-strong);
+}
+
+/* Barra de progresso horizontal ------------------------------------------ */
+
+.progress {
+  position: absolute;
+  left: 50%;
+  bottom: 2.25rem;
+  width: min(320px, 40vw);
+  height: 2px;
+  translate: -50% 0;
+  border-radius: 2px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.progressBar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0% 50%;
+  background: var(--accent);
+}
+
+/* ==========================================================================
+   Mobile / tablet: lista vertical comum
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .section {
+    height: auto !important;
+    padding-block: var(--section-space);
+  }
+
+  .sticky {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .track {
+    flex-direction: column;
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    padding-top: 0;
+    transform: none !important;
+  }
+
+  .intro {
+    width: 100%;
+    padding-right: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .hint {
+    display: none;
+  }
+
+  .cardWrap {
+    width: 100%;
+  }
+
+  .nextCard {
+    min-height: 18rem;
+  }
+
+  .progress {
+    display: none;
+  }
+}

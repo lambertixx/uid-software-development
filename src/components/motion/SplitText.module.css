@@ -1,0 +1,27 @@
+.root {
+  display: inline;
+}
+
+.visual {
+  display: inline;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* folga para acentos e descendentes (g, j, p) não serem cortados pela máscara */
+  padding-block: 0.06em 0.14em;
+  margin-block: -0.06em -0.14em;
+}
+
+.piece {
+  display: inline-block;
+  transform-origin: 0% 100%;
+  will-change: transform;
+}

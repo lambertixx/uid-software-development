@@ -1,0 +1,10 @@
+.bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 70;
+  height: 2px;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent), var(--accent-strong));
+  box-shadow: 0 0 12px var(--accent-glow);
+  pointer-events: none;
+}

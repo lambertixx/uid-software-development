@@ -1,0 +1,64 @@
+.marquee {
+  position: relative;
+  padding-block: clamp(2rem, 6vw, 4rem);
+  overflow: hidden;
+}
+
+.band {
+  display: grid;
+  gap: 0.6rem;
+  padding-block: 1.4rem;
+  border-block: 1px solid var(--border);
+  background:
+    linear-gradient(90deg, var(--bg), transparent 15%, transparent 85%, var(--bg)),
+    rgba(255, 255, 255, 0.015);
+  transform: rotate(-2deg) scale(1.04);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.row {
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.track {
+  display: flex;
+  flex-wrap: nowrap;
+  will-change: transform;
+}
+
+.group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding-right: clamp(1.25rem, 3vw, 2.5rem);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.star {
+  font-size: 0.45em;
+  color: var(--accent);
+}
+
+.outline .item {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.28);
+}
+
+.outline .star {
+  -webkit-text-stroke: 0;
+  color: var(--accent-strong);
+  opacity: 0.7;
+}

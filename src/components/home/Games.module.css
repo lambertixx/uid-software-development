@@ -1,0 +1,240 @@
+.section {
+  position: relative;
+  padding-block: var(--section-space);
+}
+
+.header {
+  margin-bottom: clamp(3rem, 7vw, 5rem);
+}
+
+/* Card "Em breve" -------------------------------------------------------- */
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  min-height: 30rem;
+  padding: clamp(2rem, 5vw, 4rem);
+  border-radius: calc(var(--radius-lg) + 8px);
+  background:
+    radial-gradient(70% 90% at 85% 50%, rgba(139, 124, 255, 0.18), transparent 70%),
+    var(--bg-elevated);
+  overflow: hidden;
+}
+
+/* Borda com um brilho que gira ao redor do card */
+.border {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  background:
+    conic-gradient(
+      from var(--angle),
+      transparent 0deg,
+      transparent 250deg,
+      var(--accent) 300deg,
+      var(--accent-strong) 330deg,
+      transparent 360deg
+    ),
+    linear-gradient(var(--border), var(--border));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rotate-border 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rotate-border {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* Grade de pixels piscando no fundo */
+.pixels {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  grid-template-columns: repeat(18, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  gap: 6px;
+  padding: 6px;
+  mask-image: radial-gradient(ellipse 60% 80% at 80% 50%, #000, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 80% at 80% 50%, #000, transparent 75%);
+}
+
+.pixel,
+.pixelLit {
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.025);
+  animation-name: twinkle;
+  animation-iteration-count: infinite;
+  animation-timing-function: var(--ease-in-out);
+}
+
+.pixelLit {
+  background: rgba(139, 124, 255, 0.35);
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Texto ------------------------------------------------------------------ */
+
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(139, 124, 255, 0.35);
+  background: var(--accent-soft);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.badgeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: blink 1.2s steps(2, jump-none) infinite;
+}
+
+@keyframes blink {
+  to {
+    opacity: 0.2;
+  }
+}
+
+.soon {
+  font-size: clamp(3.5rem, 10vw, 7.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.soonLetters {
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+.soonChar {
+  display: inline-block;
+  overflow: hidden;
+  /* folga para a "onda" das letras não ser cortada */
+  padding-block: 0.18em 0.06em;
+  margin-block: -0.18em -0.06em;
+}
+
+.soonWave {
+  display: inline-block;
+}
+
+.text {
+  max-width: 28rem;
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  color: var(--text-muted);
+}
+
+.platforms {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.platforms li {
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Ilustração ------------------------------------------------------------- */
+
+.visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  max-width: 420px;
+  width: 100%;
+  justify-self: center;
+}
+
+.gamepad {
+  width: 78%;
+  filter: drop-shadow(0 30px 60px rgba(91, 72, 240, 0.45));
+}
+
+.gamepadSvg {
+  width: 100%;
+  height: auto;
+}
+
+.shadow {
+  position: absolute;
+  bottom: 16%;
+  width: 55%;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(139, 124, 255, 0.45), transparent);
+  filter: blur(6px);
+}
+
+.glyph {
+  position: absolute;
+  font-size: 1.1rem;
+  color: var(--accent-strong);
+  text-shadow: 0 0 16px var(--accent-glow);
+}
+
+@media (max-width: 900px) {
+  .card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .visual {
+    order: -1;
+    max-width: 280px;
+  }
+
+  .pixels {
+    mask-image: radial-gradient(ellipse 90% 50% at 50% 20%, #000, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 50% at 50% 20%, #000, transparent 75%);
+  }
+}
