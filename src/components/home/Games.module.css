@@ -238,3 +238,8 @@
     -webkit-mask-image: radial-gradient(ellipse 90% 50% at 50% 20%, #000, transparent 75%);
   }
 }
+
+.gameName {
+  font-weight: 600;
+  color: var(--text);
+}

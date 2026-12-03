@@ -58,7 +58,7 @@ export function Games() {
             index="03"
             eyebrow="Diversão"
             title="Jogos"
-            description="Criamos jogos para web e Android. Os próximos títulos estão sendo preparados com muito carinho."
+            description="Criamos jogos para web, Android e PC. O próximo título já está em produção."
           />
         </div>
 
@@ -116,13 +116,14 @@ export function Games() {
               </h3>
 
               <p className={styles.text}>
-                Um novo jogo para web e Android está a caminho. Quando ele estiver
-                pronto para jogar, vai aparecer bem aqui.
+                <strong className={styles.gameName}>Tudo que ela guardou</strong> é o
+                nosso próximo jogo: um incremental de acumulador para PC, com lançamento
+                na Steam. Quando ele estiver pronto para jogar, vai aparecer bem aqui.
               </p>
 
               <ul className={styles.platforms} aria-label="Plataformas">
-                <li>Web</li>
-                <li>Android</li>
+                <li>PC</li>
+                <li>Steam</li>
               </ul>
             </div>
 

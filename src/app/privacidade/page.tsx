@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
-import { BASE_OPEN_GRAPH } from "@/lib/site";
+import { BASE_OPEN_GRAPH, CNPJ, CONTACT, LEGAL_NAME } from "@/lib/site";
 import styles from "./privacidade.module.css";
 
 const title = "Política de Privacidade";
+const UPDATED_AT = "3 de dezembro de 2026";
 const description =
   "Política de Privacidade da UID Software Development: como tratamos as informações de quem usa nossos sites, apps e jogos.";
 
@@ -35,12 +36,110 @@ export default function PrivacidadePage() {
         </header>
 
         <Reveal delay={0.35}>
-          {/* O texto final da política entra aqui (seções com <h2> + <p> já estão estilizadas). */}
           <div className={styles.prose}>
+            <p className={styles.updated}>Última atualização: {UPDATED_AT}</p>
+
             <p>
-              Esta página vai reunir a Política de Privacidade da UID Software
-              Development, explicando como tratamos as informações de quem usa
-              nossos sites, apps e jogos. O texto completo será publicado em breve.
+              Esta Política de Privacidade explica como a {LEGAL_NAME} (“UID”,
+              “nós”), inscrita no CNPJ {CNPJ}, trata as informações de quem usa
+              este site e os apps e jogos que publicamos na web, na Google Play e na
+              Steam.
+              Ela segue a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 —
+              LGPD).
+            </p>
+
+            <h2>1. Resumo</h2>
+            <ul>
+              <li>Nossos apps e jogos não têm cadastro nem login.</li>
+              <li>
+                Não pedimos nome, e-mail, telefone, localização, contatos, fotos
+                ou qualquer outro dado pessoal para você usar ou jogar.
+              </li>
+              <li>
+                O progresso e as preferências ficam salvos apenas no seu
+                aparelho.
+              </li>
+              <li>Não vendemos dados pessoais.</li>
+            </ul>
+
+            <h2>2. Informações que tratamos</h2>
+            <p>
+              <strong>Dados salvos no seu aparelho.</strong> Progresso de jogo,
+              configurações e o conteúdo que você mesmo cadastra em um app ficam
+              no armazenamento local do seu navegador ou do seu aparelho. Essas
+              informações não são enviadas para os nossos servidores.
+            </p>
+            <p>
+              <strong>Dados técnicos de acesso.</strong> Este site e nossos apps
+              web são hospedados na Vercel. Como em qualquer site, o serviço de
+              hospedagem pode registrar automaticamente dados técnicos — como
+              endereço IP, tipo de navegador e data e hora do acesso — para
+              manter o serviço funcionando e seguro.
+            </p>
+            <p>
+              <strong>Mensagens que você nos envia.</strong> Se você escrever
+              para o nosso e-mail, usamos seu endereço e o conteúdo da mensagem
+              apenas para responder.
+            </p>
+
+            <h2>3. Compras dentro dos jogos</h2>
+            <p>
+              Alguns jogos podem oferecer compras opcionais. Quando isso
+              acontecer, o pagamento será processado inteiramente pela loja onde
+              o jogo é distribuído (Google Play ou Steam). Não recebemos nem armazenamos dados de cartão ou de
+              pagamento; recebemos apenas a confirmação de que a compra foi
+              feita, para liberar o item no jogo.
+            </p>
+
+            <h2>4. Anúncios e medição de uso</h2>
+            <p>
+              Hoje nossos apps e jogos não exibem anúncios. Se algum deles passar
+              a exibir anúncios ou a usar ferramentas de medição de uso de
+              terceiros, esta política será atualizada antes, indicando quais
+              dados são tratados e por quem, e isso também será informado na
+              seção “Segurança dos dados” da página do app na Google Play.
+            </p>
+
+            <h2>5. Compartilhamento</h2>
+            <p>
+              Não vendemos nem alugamos dados pessoais. O tratamento por
+              terceiros se limita aos serviços necessários para os produtos
+              funcionarem — hospedagem (Vercel) e distribuição e pagamentos
+              (Google Play e Steam) — ou ao cumprimento de obrigação legal.
+            </p>
+
+            <h2>6. Crianças</h2>
+            <p>
+              Nossos apps e jogos não são direcionados a crianças menores de 13
+              anos e não coletamos conscientemente dados pessoais de crianças.
+            </p>
+
+            <h2>7. Guarda e exclusão</h2>
+            <p>
+              Como os dados dos apps ficam no seu aparelho, você pode apagá-los a
+              qualquer momento limpando os dados do app ou do site, ou
+              desinstalando o app. Mensagens de e-mail são mantidas apenas pelo
+              tempo necessário para o atendimento.
+            </p>
+
+            <h2>8. Seus direitos</h2>
+            <p>
+              A LGPD garante a você, entre outros, os direitos de confirmar se
+              tratamos seus dados, acessá-los, corrigi-los e pedir a exclusão.
+              Para exercer qualquer um deles, escreva para o e-mail abaixo.
+            </p>
+
+            <h2>9. Mudanças nesta política</h2>
+            <p>
+              Podemos atualizar esta política quando nossos produtos mudarem. A
+              versão vigente fica sempre nesta página, com a data da última
+              atualização no topo.
+            </p>
+
+            <h2>10. Contato</h2>
+            <p>
+              Dúvidas ou pedidos sobre privacidade e proteção de dados:{" "}
+              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
             </p>
           </div>
         </Reveal>

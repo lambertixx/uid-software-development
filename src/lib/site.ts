@@ -3,18 +3,20 @@ export const SITE_TAGLINE = "Estúdio de software e jogos";
 export const SITE_DESCRIPTION =
   "UID Software Development é um estúdio de software e jogos. Criamos apps e jogos para web e Android.";
 
-/** Dados de contato — copiados exatamente como fornecidos. Não reescrever. */
+/** Endereço público do site (usado em metadados, sitemap e robots). */
+export const SITE_URL = "https://uid-site-mu.vercel.app";
+
+/** Razão social e CNPJ — copiados exatamente como fornecidos. Não reescrever. */
+export const LEGAL_NAME = "UID SOFTWARE DEVELOPMENT LTDA";
+export const CNPJ = "40.277.557/0001-99";
+
+/** Contato público: só e-mail (telefone e endereço não são exibidos, por escolha). */
 export const CONTACT = {
   email: "mlambertitech@gmail.com",
-  phone: "(11) 96586-6401",
-  phoneHref: "tel:+5511965866401",
-  address:
-    "Rua Tamanduatei, 53, Rudge Ramos, São Bernardo do Campo/SP, CEP 09616-050",
 } as const;
 
-/** Texto legal do rodapé — copiado exatamente como fornecido. Não reescrever. */
-export const LEGAL_FOOTER =
-  "UID SOFTWARE DEVELOPMENT LTDA · CNPJ 40.277.557/0001-99 · Rua Tamanduatei, 53, Rudge Ramos, São Bernardo do Campo/SP, CEP 09616-050";
+/** Texto legal do rodapé. */
+export const LEGAL_FOOTER = `${LEGAL_NAME} · CNPJ ${CNPJ}`;
 
 export const NAV_LINKS = [
   { href: "/", label: "Início" },

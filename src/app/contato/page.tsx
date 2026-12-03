@@ -7,7 +7,7 @@ import styles from "./contato.module.css";
 
 const title = "Contato";
 const description =
-  "Fale com a UID Software Development por e-mail ou telefone. Estamos em São Bernardo do Campo/SP.";
+  "Fale com a UID Software Development por e-mail.";
 
 export const metadata: Metadata = {
   title,
@@ -36,13 +36,13 @@ export default function ContatoPage() {
 
         <Reveal delay={0.35}>
           <p className={styles.lead}>
-            Tem um projeto em mente ou quer saber mais sobre o estúdio? Escolha o
-            canal que preferir — a gente responde por lá.
+            Tem um projeto em mente, uma dúvida sobre um app ou jogo, ou quer saber
+            mais sobre o estúdio? Escreva para a gente — respondemos por e-mail.
           </p>
         </Reveal>
       </section>
 
-      <section className="container" aria-label="Canais de contato">
+      <section className="container" aria-label="Canal de contato">
         <ContactCards />
       </section>
     </div>

@@ -1,0 +1,28 @@
+.page {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  min-height: 80vh;
+  align-content: center;
+  padding-top: calc(var(--header-h) + 3rem);
+  padding-bottom: var(--section-space);
+}
+
+.code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.title {
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.text {
+  max-width: 30rem;
+  color: var(--text-muted);
+}

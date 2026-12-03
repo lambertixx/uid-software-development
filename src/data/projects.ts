@@ -7,7 +7,7 @@
  *        image: { src: "/projects/cat-coffe.png", alt: "Tela inicial do Cat Coffe" }
  *
  * Enquanto `image` estiver vazio, o card mostra um placeholder animado.
- * As descrições abaixo são provisórias (tiradas do próprio site de cada projeto).
+ * Os prints atuais são da tela inicial de cada site (1280x800).
  */
 export type Project = {
   slug: string;
@@ -28,14 +28,23 @@ export const PROJECTS: Project[] = [
     description:
       "Uma cafeteria cheia de gatinhos para cuidar, servir e adotar.",
     tags: ["Jogo", "Web"],
+    image: {
+      src: "/projects/cat-coffe.png",
+      alt: "Tela inicial do Cat Coffe: uma cafeteria em pixel art com gatinhos e o menu do jogo",
+    },
   },
   {
     slug: "borboleta",
     name: "Borboleta",
     url: "https://borboleta-seven.vercel.app/",
-    category: "Web",
-    description: "Seu carro tem peças que você nem sabe que existem.",
-    tags: ["Web"],
+    category: "Experimento web",
+    description:
+      "Seu carro tem peças que você nem sabe que existem. Um experimento para validar um app de acompanhamento das revisões do carro.",
+    tags: ["Web", "Validação de ideia"],
+    image: {
+      src: "/projects/borboleta.png",
+      alt: "Página inicial do Borboleta, com o título “Seu carro tem peças que você nem sabe que existem”",
+    },
   },
   {
     slug: "cuida-ai",
@@ -45,6 +54,10 @@ export const PROJECTS: Project[] = [
     description:
       "Cadastre os remédios do seu gatinho, veja a tabelinha de horários e marque cada dose que deu.",
     tags: ["App", "Web"],
+    image: {
+      src: "/projects/cuida-ai.png",
+      alt: "Tela inicial do Cuida Aí, com o botão para cadastrar o remédio do gatinho",
+    },
   },
   {
     slug: "pontra",
@@ -53,6 +66,10 @@ export const PROJECTS: Project[] = [
     category: "Jogo web",
     description: "Uma letra por vez. Consegue fechar a ponte?",
     tags: ["Jogo", "Web"],
+    image: {
+      src: "/projects/pontra.png",
+      alt: "Partida do Pontra: ligar a palavra MAR até SOL trocando uma letra por vez",
+    },
   },
 ];
 

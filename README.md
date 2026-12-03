@@ -16,8 +16,8 @@ npm run build    # gera o site estático em out/
 ## Páginas
 
 - `/` — hero, "O que fazemos", projetos (scroll horizontal no desktop), jogos e chamada para contato
-- `/contato` — e-mail, telefone e endereço
-- `/privacidade` — estrutura da Política de Privacidade (texto final pendente)
+- `/contato` — e-mail
+- `/privacidade` — Política de Privacidade
 
 ## Onde editar
 
@@ -25,7 +25,7 @@ npm run build    # gera o site estático em out/
 | --- | --- |
 | Projetos (nome, link, descrição, print) | `src/data/projects.ts` |
 | Prints dos projetos | `public/projects/<slug>.png` |
-| Contato e texto legal do rodapé | `src/lib/site.ts` |
+| URL do site, contato e texto legal do rodapé | `src/lib/site.ts` |
 | Cores, fontes e espaçamentos | `src/app/globals.css` (`:root`) |
 | Texto da Política de Privacidade | `src/app/privacidade/page.tsx` |
 
