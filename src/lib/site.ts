@@ -6,6 +6,12 @@ export const SITE_DESCRIPTION =
 /** Endereço público do site (usado em metadados, sitemap e robots). */
 export const SITE_URL = "https://uid-site-mu.vercel.app";
 
+/**
+ * Prova para o Google de que o site é nosso (Search Console / Google Play).
+ * NÃO REMOVER: sem a tag na página inicial, a verificação cai.
+ */
+export const GOOGLE_SITE_VERIFICATION = "5SHuUQ9iffcMHDW4yTE6IYXx6RjGWbD5PfQlvVW1Y-w";
+
 /** Razão social e CNPJ — copiados exatamente como fornecidos. Não reescrever. */
 export const LEGAL_NAME = "UID SOFTWARE DEVELOPMENT LTDA";
 export const CNPJ = "40.277.557/0001-99";

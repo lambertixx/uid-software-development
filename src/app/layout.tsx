@@ -6,6 +6,7 @@ import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import {
   BASE_OPEN_GRAPH,
+  GOOGLE_SITE_VERIFICATION,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TAGLINE,
@@ -39,6 +40,8 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
+  // NÃO REMOVER: ver GOOGLE_SITE_VERIFICATION em `src/lib/site.ts`
+  verification: { google: GOOGLE_SITE_VERIFICATION },
   openGraph: {
     ...BASE_OPEN_GRAPH,
     title: `${SITE_NAME} — ${SITE_TAGLINE}`,

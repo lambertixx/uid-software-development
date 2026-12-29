@@ -5,7 +5,7 @@ import { BASE_OPEN_GRAPH, CNPJ, CONTACT, LEGAL_NAME } from "@/lib/site";
 import styles from "./privacidade.module.css";
 
 const title = "Política de Privacidade";
-const UPDATED_AT = "3 de dezembro de 2026";
+const UPDATED_AT = "29 de dezembro de 2026";
 const description =
   "Política de Privacidade da UID Software Development: como tratamos as informações de quem usa nossos sites, apps e jogos.";
 
@@ -42,8 +42,8 @@ export default function PrivacidadePage() {
             <p>
               Esta Política de Privacidade explica como a {LEGAL_NAME} (“UID”,
               “nós”), inscrita no CNPJ {CNPJ}, trata as informações de quem usa
-              este site e os apps e jogos que publicamos na web, na Google Play e na
-              Steam.
+              este site e os apps e jogos que publicamos na web e em lojas de
+              aplicativos.
               Ela segue a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 —
               LGPD).
             </p>
@@ -56,8 +56,8 @@ export default function PrivacidadePage() {
                 ou qualquer outro dado pessoal para você usar ou jogar.
               </li>
               <li>
-                O progresso e as preferências ficam salvos apenas no seu
-                aparelho.
+                O progresso e as preferências ficam salvos no seu aparelho. Nós
+                não recebemos nem acessamos esses dados.
               </li>
               <li>Não vendemos dados pessoais.</li>
             </ul>
@@ -67,7 +67,11 @@ export default function PrivacidadePage() {
               <strong>Dados salvos no seu aparelho.</strong> Progresso de jogo,
               configurações e o conteúdo que você mesmo cadastra em um app ficam
               no armazenamento local do seu navegador ou do seu aparelho. Essas
-              informações não são enviadas para os nossos servidores.
+              informações não são enviadas para os nossos servidores. Nos jogos
+              para Android, se o backup do sistema estiver ligado, o Android pode
+              guardar uma cópia desses dados na sua conta Google, para
+              restaurá-los em outro aparelho ou ao reinstalar o jogo. Essa cópia
+              segue as regras do Google, e nós não temos acesso a ela.
             </p>
             <p>
               <strong>Dados técnicos de acesso.</strong> Este site e nossos apps
@@ -88,7 +92,9 @@ export default function PrivacidadePage() {
               acontecer, o pagamento será processado inteiramente pela loja onde
               o jogo é distribuído (Google Play ou Steam). Não recebemos nem armazenamos dados de cartão ou de
               pagamento; recebemos apenas a confirmação de que a compra foi
-              feita, para liberar o item no jogo.
+              feita, para liberar o item no jogo. No Kitty Koffee, uma compra
+              única opcional libera o restante da história. O jogo consulta o
+              Google Play para confirmar ou restaurar essa compra.
             </p>
 
             <h2>4. Anúncios e medição de uso</h2>
@@ -116,10 +122,12 @@ export default function PrivacidadePage() {
 
             <h2>7. Guarda e exclusão</h2>
             <p>
-              Como os dados dos apps ficam no seu aparelho, você pode apagá-los a
-              qualquer momento limpando os dados do app ou do site, ou
-              desinstalando o app. Mensagens de e-mail são mantidas apenas pelo
-              tempo necessário para o atendimento.
+              Você pode apagar os dados dos apps a qualquer momento limpando os
+              dados do app ou do site. Desinstalar o app também apaga os dados do
+              aparelho, mas uma cópia pode continuar no backup da sua conta
+              Google. Para apagá-la, use as configurações de backup da sua conta
+              Google. Mensagens de e-mail são mantidas apenas pelo tempo
+              necessário para o atendimento.
             </p>
 
             <h2>8. Seus direitos</h2>
