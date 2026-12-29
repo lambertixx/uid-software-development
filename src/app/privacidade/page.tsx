@@ -85,6 +85,14 @@ export default function PrivacidadePage() {
               para o nosso e-mail, usamos seu endereço e o conteúdo da mensagem
               apenas para responder.
             </p>
+            <p>
+              <strong>Dados técnicos da cobrança do Google Play.</strong> Nos
+              jogos para Android com compras, a biblioteca de cobrança do Google
+              pode enviar ao Google dados técnicos sobre o aparelho (como modelo,
+              versão do Android, idioma, país, operadora e tipo de rede) e sobre
+              o funcionamento das compras. Nós não recebemos esses dados. O
+              Google os trata conforme a política de privacidade dele.
+            </p>
 
             <h2>3. Compras dentro dos jogos</h2>
             <p>
@@ -110,8 +118,10 @@ export default function PrivacidadePage() {
             <p>
               Não vendemos nem alugamos dados pessoais. O tratamento por
               terceiros se limita aos serviços necessários para os produtos
-              funcionarem — hospedagem (Vercel) e distribuição e pagamentos
-              (Google Play e Steam) — ou ao cumprimento de obrigação legal.
+              funcionarem — hospedagem (Vercel), distribuição e pagamentos
+              (Google Play e Steam) e dados técnicos da cobrança, enviados ao
+              Google pela biblioteca de pagamentos — ou ao cumprimento de
+              obrigação legal.
             </p>
 
             <h2>6. Crianças</h2>
