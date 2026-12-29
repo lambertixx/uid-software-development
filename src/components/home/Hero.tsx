@@ -171,7 +171,7 @@ export function Hero() {
         </motion.p>
 
         <motion.div className={styles.actions} {...fadeIn(1.3)}>
-          <ButtonLink href="#projetos" label="Ver projetos" magnetic icon={<ArrowIcon />} />
+          <ButtonLink href="#jogos" label="Ver projetos" magnetic icon={<ArrowIcon />} />
           <ButtonLink href="/contato" label="Fale com a gente" variant="ghost" magnetic />
         </motion.div>
       </motion.div>

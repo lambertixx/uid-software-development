@@ -15,7 +15,7 @@ npm run build    # gera o site estático em out/
 
 ## Páginas
 
-- `/` — hero, "O que fazemos", projetos (scroll horizontal no desktop), jogos e chamada para contato
+- `/` — hero, "O que fazemos", jogos, projetos (scroll horizontal no desktop) e chamada para contato
 - `/contato` — e-mail
 - `/privacidade` — Política de Privacidade
 
@@ -23,6 +23,8 @@ npm run build    # gera o site estático em out/
 
 | O quê | Arquivo |
 | --- | --- |
+| Jogos em destaque (nome, texto, situação, link, imagens) | `src/data/games.ts` |
+| Imagens dos jogos | `public/games/<slug>/` |
 | Projetos (nome, link, descrição, print) | `src/data/projects.ts` |
 | Prints dos projetos | `public/projects/<slug>.png` |
 | URL do site, contato e texto legal do rodapé | `src/lib/site.ts` |

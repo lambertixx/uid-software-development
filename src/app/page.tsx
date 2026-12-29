@@ -23,8 +23,8 @@ export default function HomePage() {
       <Hero />
       <Marquee />
       <Services />
-      <Projects />
       <Games />
+      <Projects />
       <CallToAction />
     </>
   );

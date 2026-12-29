@@ -169,7 +169,7 @@ export function Projects() {
           <div className={styles.intro}>
             <Reveal y={16}>
               <p className={styles.eyebrow}>
-                <span className={styles.eyebrowIndex}>(02)</span>
+                <span className={styles.eyebrowIndex}>(03)</span>
                 <span className={styles.eyebrowLine} aria-hidden="true" />
                 Portfólio
               </p>

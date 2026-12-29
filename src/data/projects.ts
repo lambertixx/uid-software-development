@@ -1,10 +1,11 @@
 /**
- * Projetos exibidos na seção "Projetos" da home.
+ * Projetos exibidos na seção "Projetos" da home: só o que já abre no navegador.
+ * Os jogos em destaque ficam em `src/data/games.ts`.
  *
  * Para adicionar o print de um projeto:
  *   1. Salve a imagem em `public/projects/<slug>.png` (ex.: 1600x1000, proporção 16:10).
  *   2. Preencha o campo `image` do projeto abaixo, ex.:
- *        image: { src: "/projects/cat-coffe.png", alt: "Tela inicial do Cat Coffe" }
+ *        image: { src: "/projects/pontra.png", alt: "Partida do Pontra" }
  *
  * Enquanto `image` estiver vazio, o card mostra um placeholder animado.
  * Os prints atuais são da tela inicial de cada site (1280x800).
@@ -20,32 +21,6 @@ export type Project = {
 };
 
 export const PROJECTS: Project[] = [
-  {
-    slug: "cat-coffe",
-    name: "Cat Coffe",
-    url: "https://muri-cat-coffe.vercel.app/",
-    category: "Jogo web",
-    description:
-      "Uma cafeteria cheia de gatinhos para cuidar, servir e adotar.",
-    tags: ["Jogo", "Web"],
-    image: {
-      src: "/projects/cat-coffe.png",
-      alt: "Tela inicial do Cat Coffe: uma cafeteria em pixel art com gatinhos e o menu do jogo",
-    },
-  },
-  {
-    slug: "borboleta",
-    name: "Borboleta",
-    url: "https://borboleta-seven.vercel.app/",
-    category: "Experimento web",
-    description:
-      "Seu carro tem peças que você nem sabe que existem. Um experimento para validar um app de acompanhamento das revisões do carro.",
-    tags: ["Web", "Validação de ideia"],
-    image: {
-      src: "/projects/borboleta.png",
-      alt: "Página inicial do Borboleta, com o título “Seu carro tem peças que você nem sabe que existem”",
-    },
-  },
   {
     slug: "cuida-ai",
     name: "Cuida Aí",

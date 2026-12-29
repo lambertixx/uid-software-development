@@ -7,7 +7,12 @@
   margin-bottom: clamp(3rem, 7vw, 5rem);
 }
 
-/* Card "Em breve" -------------------------------------------------------- */
+.list {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* Card do jogo ------------------------------------------------------------ */
 
 @property --angle {
   syntax: "<angle>";
@@ -19,19 +24,37 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   align-items: center;
-  gap: 2rem;
-  min-height: 30rem;
-  padding: clamp(2rem, 5vw, 4rem);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  padding: clamp(0.85rem, 2vw, 1.5rem);
   border-radius: calc(var(--radius-lg) + 8px);
   background:
-    radial-gradient(70% 90% at 85% 50%, rgba(139, 124, 255, 0.18), transparent 70%),
+    radial-gradient(
+      70% 110% at 100% 50%,
+      color-mix(in srgb, var(--tint) 16%, transparent),
+      transparent 70%
+    ),
     var(--bg-elevated);
-  overflow: hidden;
 }
 
-/* Borda com um brilho que gira ao redor do card */
+/* Um card de cada lado, para a lista não virar uma coluna só de imagens */
+.list > :nth-child(even) .card {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  background:
+    radial-gradient(
+      70% 110% at 0% 50%,
+      color-mix(in srgb, var(--tint) 16%, transparent),
+      transparent 70%
+    ),
+    var(--bg-elevated);
+}
+
+.list > :nth-child(even) .gallery {
+  order: 1;
+}
+
+/* Borda com um brilho que gira ao redor do card, na cor do jogo */
 .border {
   position: absolute;
   inset: 0;
@@ -42,9 +65,8 @@
     conic-gradient(
       from var(--angle),
       transparent 0deg,
-      transparent 250deg,
-      var(--accent) 300deg,
-      var(--accent-strong) 330deg,
+      transparent 260deg,
+      var(--tint) 330deg,
       transparent 360deg
     ),
     linear-gradient(var(--border), var(--border));
@@ -53,7 +75,7 @@
     linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  animation: rotate-border 6s linear infinite;
+  animation: rotate-border 8s linear infinite;
   pointer-events: none;
 }
 
@@ -63,51 +85,82 @@
   }
 }
 
-/* Grade de pixels piscando no fundo */
-.pixels {
+/* Imagens ----------------------------------------------------------------- */
+
+.gallery {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: var(--aspect);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background-color: var(--bg-elevated-2);
+  background-size: cover;
+}
+
+.shot {
   position: absolute;
   inset: 0;
-  z-index: -1;
+}
+
+.shot img,
+.thumb img {
+  object-fit: cover;
+}
+
+.thumbs {
   display: grid;
-  grid-template-columns: repeat(18, 1fr);
-  grid-template-rows: repeat(8, 1fr);
-  gap: 6px;
-  padding: 6px;
-  mask-image: radial-gradient(ellipse 60% 80% at 80% 50%, #000, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 60% 80% at 80% 50%, #000, transparent 75%);
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  list-style: none;
 }
 
-.pixel,
-.pixelLit {
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.025);
-  animation-name: twinkle;
-  animation-iteration-count: infinite;
-  animation-timing-function: var(--ease-in-out);
+.thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--aspect);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated-2);
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity 0.4s var(--ease-out);
 }
 
-.pixelLit {
-  background: rgba(139, 124, 255, 0.35);
+.thumb:hover,
+.thumb:focus-visible,
+.thumb[aria-pressed="true"] {
+  opacity: 1;
 }
 
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 1;
-  }
+/* Contorno por dentro: o canto arredondado não corta a linha */
+.thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px transparent;
+  transition: box-shadow 0.4s var(--ease-out);
 }
 
-/* Texto ------------------------------------------------------------------ */
+.thumb[aria-pressed="true"]::after {
+  box-shadow: inset 0 0 0 2px var(--tint);
+}
+
+/* Texto ------------------------------------------------------------------- */
 
 .content {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.5rem;
+  gap: 1.35rem;
+  padding: clamp(0.5rem, 1.5vw, 1.25rem);
 }
 
 .badge {
@@ -116,20 +169,20 @@
   gap: 0.6rem;
   padding: 0.4rem 0.9rem;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(139, 124, 255, 0.35);
-  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--tint) 40%, transparent);
+  background: color-mix(in srgb, var(--tint) 12%, transparent);
   font-family: var(--font-mono), monospace;
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent-strong);
+  color: var(--tint);
 }
 
 .badgeDot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: currentColor;
   animation: blink 1.2s steps(2, jump-none) infinite;
 }
 
@@ -139,39 +192,29 @@
   }
 }
 
-.soon {
-  font-size: clamp(3.5rem, 10vw, 7.5rem);
+.name {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
   font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.06em;
+  line-height: 1;
+  letter-spacing: -0.045em;
 }
 
-.soonLetters {
-  display: inline-flex;
-  flex-wrap: wrap;
-}
-
-.soonChar {
-  display: inline-block;
-  overflow: hidden;
-  /* folga para a "onda" das letras não ser cortada */
-  padding-block: 0.18em 0.06em;
-  margin-block: -0.18em -0.06em;
-}
-
-.soonWave {
-  display: inline-block;
+.tagline {
+  margin-top: 0.6rem;
+  font-weight: 600;
+  color: var(--tint);
 }
 
 .text {
-  max-width: 28rem;
-  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  max-width: 30rem;
   color: var(--text-muted);
 }
 
 .platforms {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
+  list-style: none;
 }
 
 .platforms li {
@@ -183,63 +226,29 @@
   color: var(--text-muted);
 }
 
-/* Ilustração ------------------------------------------------------------- */
-
-.visual {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  max-width: 420px;
-  width: 100%;
-  justify-self: center;
-}
-
-.gamepad {
-  width: 78%;
-  filter: drop-shadow(0 30px 60px rgba(91, 72, 240, 0.45));
-}
-
-.gamepadSvg {
-  width: 100%;
-  height: auto;
-}
-
-.shadow {
-  position: absolute;
-  bottom: 16%;
-  width: 55%;
-  height: 8%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(139, 124, 255, 0.45), transparent);
-  filter: blur(6px);
-}
-
-.glyph {
-  position: absolute;
-  font-size: 1.1rem;
-  color: var(--accent-strong);
-  text-shadow: 0 0 16px var(--accent-glow);
-}
-
 @media (max-width: 900px) {
-  .card {
-    grid-template-columns: 1fr;
-    min-height: 0;
+  .card,
+  .list > :nth-child(even) .card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
   }
 
-  .visual {
-    order: -1;
-    max-width: 280px;
+  .list > :nth-child(even) .gallery {
+    order: 0;
   }
 
-  .pixels {
-    mask-image: radial-gradient(ellipse 90% 50% at 50% 20%, #000, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 90% 50% at 50% 20%, #000, transparent 75%);
+  .thumbs {
+    gap: 0.5rem;
+  }
+
+  .content {
+    padding-bottom: 1rem;
   }
 }
 
-.gameName {
-  font-weight: 600;
-  color: var(--text);
+@media (prefers-reduced-motion: reduce) {
+  .border,
+  .badgeDot {
+    animation: none;
+  }
 }
