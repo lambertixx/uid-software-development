@@ -129,6 +129,11 @@ export default function PrivacidadePage() {
               Nossos apps e jogos não são direcionados a crianças menores de 13
               anos e não coletamos conscientemente dados pessoais de crianças.
             </p>
+            <p>
+              No Brasil, a Play Store pode informar ao jogo a faixa etária do
+              jogador. O jogo usa essa informação só no aparelho, enquanto está
+              aberto, e não a guarda nem a envia.
+            </p>
 
             <h2>7. Guarda e exclusão</h2>
             <p>
